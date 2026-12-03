@@ -20,12 +20,12 @@ const contact: ContactInfo = {
 
 const projects: Project[] = [
   {
-    title: 'WearToday',
+    title: 'Mettiti',
     description: "iOS app that tells you what to wear and bring for the day's weather, using Apple's on-device AI.",
     // An iOS app with no website, so the card links to the repo too.
-    url: 'https://github.com/tarioto/WearToday',
-    repo: 'https://github.com/tarioto/WearToday',
-    screenshot: '/projects/weartoday.jpg',
+    url: 'https://github.com/tarioto/Mettiti',
+    repo: 'https://github.com/tarioto/Mettiti',
+    screenshot: '/projects/mettiti.jpg',
   },
   {
     title: 'Winchester Storage',
