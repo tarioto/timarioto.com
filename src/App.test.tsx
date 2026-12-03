@@ -20,7 +20,7 @@ describe('App', () => {
 
   test('lists every project, newest first', () => {
     const titles = renderMarkup(<App />, '.project-card-title-text').map((el) => el.text)
-    expect(titles).toEqual(['WearToday', 'Winchester Storage', 'timarioto.com', 'VIZRISK'])
+    expect(titles).toEqual(['Mettiti', 'Winchester Storage', 'timarioto.com', 'VIZRISK'])
   })
 
   test('dates the copyright to the current year', () => {
