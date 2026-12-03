@@ -41,7 +41,7 @@ data "aws_iam_policy_document" "trakt_poller_permissions" {
       "logs:PutLogEvents",
     ]
     resources = [
-      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/trakt-poller:*",
+      "arn:aws:logs:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/trakt-poller:*",
     ]
   }
 }
@@ -63,7 +63,7 @@ resource "aws_lambda_function" "trakt_poller" {
   description   = "Polls Trakt for the latest watched movie/episode and writes trakt.json to the site bucket."
   role          = aws_iam_role.trakt_poller.arn
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs24.x"
   timeout       = 15
 
   filename         = data.archive_file.trakt_poller.output_path

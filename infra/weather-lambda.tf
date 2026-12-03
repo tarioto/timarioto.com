@@ -39,7 +39,7 @@ data "aws_iam_policy_document" "weather_poller_permissions" {
       "logs:PutLogEvents",
     ]
     resources = [
-      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/weather-poller:*",
+      "arn:aws:logs:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:log-group:/aws/lambda/weather-poller:*",
     ]
   }
 }
@@ -61,7 +61,7 @@ resource "aws_lambda_function" "weather_poller" {
   description   = "Polls OpenWeatherMap for current conditions/forecast and writes weather.json to the site bucket."
   role          = aws_iam_role.weather_poller.arn
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs24.x"
   timeout       = 15
 
   filename         = data.archive_file.weather_poller.output_path
